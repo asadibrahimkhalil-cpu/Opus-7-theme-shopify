@@ -1,0 +1,21 @@
+<section class="container container-narrow section">
+  <div class="section-head">
+    <div class="ornament">{% render 'icon-fleur' %}</div>
+    <h1 class="display" style="font-style:italic">{{ 'customer.register.title' | t }}</h1>
+    <p class="muted">For full business details, please use the <a href="/pages/{{ settings.b2b_apply_handle }}" style="color:var(--color-gold)">application form</a>.</p>
+  </div>
+  {% form 'create_customer' %}
+    {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <div class="row-2">
+      <div class="field"><label>{{ 'customer.register.first_name' | t }}</label><input type="text" name="customer[first_name]" required></div>
+      <div class="field"><label>{{ 'customer.register.last_name' | t }}</label><input type="text" name="customer[last_name]" required></div>
+    </div>
+    <div class="field"><label>{{ 'customer.register.email' | t }}</label><input type="email" name="customer[email]" required autocomplete="email"></div>
+    <div class="field"><label>{{ 'customer.register.password' | t }}</label><input type="password" name="customer[password]" required autocomplete="new-password" minlength="5"></div>
+    <button type="submit" class="btn btn-gold btn-block">{{ 'customer.register.submit' | t }}</button>
+  {% endform %}
+</section>
+
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}

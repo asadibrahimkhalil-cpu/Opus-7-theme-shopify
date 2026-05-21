@@ -1,0 +1,15 @@
+<div id="SearchOverlay" class="search-overlay" data-open="false" aria-label="Search">
+  <div class="search-overlay__box">
+    <div class="flex justify-between items-center">
+      <span class="kicker">Search the atelier</span>
+      <button class="icon-btn" data-search-close aria-label="Close search">{% render 'icon-close' %}</button>
+    </div>
+    <input type="search" placeholder="{{ 'general.search.placeholder' | t }}" autocomplete="off" autocorrect="off">
+    <div class="results"></div>
+    <p class="muted small mt-1">Try: <em>oud, Nasomatto, gourmand, Baccarat 540</em></p>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Search overlay", "enabled_on": { "groups": ["footer"] } }
+{% endschema %}

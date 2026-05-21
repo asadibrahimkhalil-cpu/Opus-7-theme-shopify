@@ -1,0 +1,31 @@
+<section class="container container-narrow section">
+  <div class="section-head">
+    <div class="ornament">{% render 'icon-fleur' %}</div>
+    <p class="kicker">Get in touch</p>
+    <h1 class="display" style="font-style:italic">{{ section.settings.heading }}</h1>
+    <div class="rte muted">{{ section.settings.intro }}</div>
+  </div>
+  {% form 'contact' %}
+    {%- if form.posted_successfully? -%}<p class="form-success">{{ 'contact.form.post_success' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <div class="row-2">
+      <div class="field"><label>{{ 'contact.form.name' | t }}</label><input type="text" name="contact[name]" required></div>
+      <div class="field"><label>{{ 'contact.form.email' | t }}</label><input type="email" name="contact[email]" required></div>
+    </div>
+    <div class="field"><label>{{ 'contact.form.company' | t }}</label><input type="text" name="contact[company]"></div>
+    <div class="field"><label>{{ 'contact.form.phone' | t }}</label><input type="tel" name="contact[phone]"></div>
+    <div class="field"><label>{{ 'contact.form.message' | t }}</label><textarea name="contact[body]" required></textarea></div>
+    <button class="btn btn-gold" type="submit">{{ 'contact.form.send' | t }}</button>
+  {% endform %}
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact the atelier" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>For wholesale enquiries, please use the <a href='/pages/wholesale-application'>application form</a>. For everything else — write to us below.</p>" }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

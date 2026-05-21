@@ -1,0 +1,20 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "show": true,
+        "text": "<p>By Invitation Only · Trade House of Niche-Inspired Fragrance Oils</p>",
+        "link_label": "Apply for access",
+        "link": "/pages/wholesale-application"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": { "menu": "main-menu" }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

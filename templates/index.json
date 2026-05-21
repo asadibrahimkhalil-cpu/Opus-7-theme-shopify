@@ -1,0 +1,99 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "kicker": "Pellair Oils — Atelier of Niche Fragrance",
+        "heading": "Crafted in oil. Inspired by legend.",
+        "subheading": "Performance-grade fragrance oils inspired by Guerlain, Nasomatto, Orto Parisi, Initio, Xerjoff and more — made for ateliers, candle houses and perfumers.",
+        "cta1_label": "Apply for trade",
+        "cta1_link": "/pages/wholesale-application",
+        "cta2_label": "Explore the atelier",
+        "cta2_link": "/collections/all"
+      }
+    },
+    "trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "a": { "type": "item", "settings": { "icon": "flask", "title": "Performance graded", "text": "IFRA-aware, candle and skin-safe oils." } },
+        "b": { "type": "item", "settings": { "icon": "shield", "title": "Trade only", "text": "By application — vetted partners worldwide." } },
+        "c": { "type": "item", "settings": { "icon": "truck", "title": "Discreet shipping", "text": "Worldwide express, fully tracked." } },
+        "d": { "type": "item", "settings": { "icon": "leaf", "title": "Small batch", "text": "Hand-blended, matured, batch-tested." } }
+      },
+      "block_order": ["a", "b", "c", "d"]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Atelier picks",
+        "heading": "Latest releases",
+        "subheading": "Newly composed and matured for clarity.",
+        "collection": "frontpage",
+        "product_limit": 8
+      }
+    },
+    "brands": {
+      "type": "brand-grid",
+      "settings": {
+        "kicker": "Houses we honour",
+        "heading": "Browse by Brand",
+        "subheading": "From Place Vendôme to the streets of Milan — explore the niche houses our oils are inspired by.",
+        "see_all_label": "All brands",
+        "see_all_url": "/collections"
+      },
+      "blocks": {
+        "1": { "type": "brand", "settings": { "name": "Guerlain", "tagline": "Heritage of Place Vendôme" } },
+        "2": { "type": "brand", "settings": { "name": "Nasomatto", "tagline": "Cult Milanese olfaction" } },
+        "3": { "type": "brand", "settings": { "name": "Orto Parisi", "tagline": "Animalic, primal, raw" } },
+        "4": { "type": "brand", "settings": { "name": "Initio", "tagline": "Modern haute parfumerie" } },
+        "5": { "type": "brand", "settings": { "name": "Xerjoff", "tagline": "Italian luxury opulence" } },
+        "6": { "type": "brand", "settings": { "name": "MFK", "tagline": "Maison Francis Kurkdjian" } },
+        "7": { "type": "brand", "settings": { "name": "Tom Ford", "tagline": "Couture private blend" } },
+        "8": { "type": "brand", "settings": { "name": "Creed", "tagline": "Royal heritage perfumery" } }
+      },
+      "block_order": ["1", "2", "3", "4", "5", "6", "7", "8"]
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "kicker": "Our craft",
+        "heading": "An atelier of olfactive precision",
+        "body": "<p>Each Pellair oil is composed in small batches, matured for clarity, and tested against its inspiration so your candles, diffusers and roll-ons perform with the depth of a fine niche fragrance.</p>",
+        "cta_label": "Become a partner",
+        "cta_link": "/pages/wholesale-application"
+      }
+    },
+    "accords": {
+      "type": "accord-grid",
+      "settings": {
+        "kicker": "The olfactory map",
+        "heading": "Browse by Accord",
+        "subheading": "Find your next signature by family — from smoky leather to amber gourmand."
+      },
+      "blocks": {
+        "1": { "type": "accord", "settings": { "name": "Amber", "desc": "Warm, resinous, sensual", "color": "#C9803A" } },
+        "2": { "type": "accord", "settings": { "name": "Oud", "desc": "Smoky, woody, intoxicating", "color": "#7A4A2A" } },
+        "3": { "type": "accord", "settings": { "name": "Leather", "desc": "Animalic, refined, masculine", "color": "#8C5A3B" } },
+        "4": { "type": "accord", "settings": { "name": "Gourmand", "desc": "Vanilla, praline, tonka", "color": "#B07A4A" } },
+        "5": { "type": "accord", "settings": { "name": "Floral", "desc": "Rose, jasmine, tuberose", "color": "#D4A5C4" } },
+        "6": { "type": "accord", "settings": { "name": "Citrus", "desc": "Bergamot, neroli, lemon", "color": "#D7C25A" } },
+        "7": { "type": "accord", "settings": { "name": "Woody", "desc": "Cedar, sandalwood, vetiver", "color": "#9C7A4A" } },
+        "8": { "type": "accord", "settings": { "name": "Smoky", "desc": "Incense, birch tar, ash", "color": "#7A6A5A" } },
+        "9": { "type": "accord", "settings": { "name": "Aquatic", "desc": "Marine, ozonic, fresh", "color": "#6A9AA8" } },
+        "10": { "type": "accord", "settings": { "name": "Spicy", "desc": "Cardamom, saffron, pepper", "color": "#B05A3A" } }
+      },
+      "block_order": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    },
+    "b2b": {
+      "type": "b2b-cta",
+      "settings": {
+        "kicker": "Trade access",
+        "heading": "By Invitation Only",
+        "subheading": "Pellair Oils supplies vetted ateliers, candle houses and perfumers. Apply to access trade pricing, allocations and bespoke compositions.",
+        "cta_apply": "Apply for an account",
+        "cta_login": "Trade login"
+      }
+    }
+  },
+  "order": ["hero", "trust", "featured", "brands", "story", "accords", "b2b"]
+}

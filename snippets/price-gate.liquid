@@ -1,0 +1,48 @@
+{%- comment -%}
+Renders price OR a gated state depending on B2B settings + customer approval.
+Inputs:
+  product: required
+  variant: optional (defaults product.selected_or_first_available_variant)
+  context: 'card' | 'product' (default 'card')
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign approved = false
+  if settings.b2b_enabled and customer and customer.tags contains settings.b2b_tag
+    assign approved = true
+  endif
+  unless settings.b2b_enabled
+    assign approved = true
+  endunless
+  assign ctx = context | default: 'card'
+-%}
+{%- if approved -%}
+  {%- if ctx == 'product' -%}
+    <div class="product__price">
+      <span data-price>{{ v.price | money }}</span>
+      {%- if v.compare_at_price > v.price -%}
+        <span class="compare" data-compare>{{ v.compare_at_price | money }}</span>
+      {%- else -%}
+        <span class="compare" data-compare hidden></span>
+      {%- endif -%}
+      <small>{{ 'products.product.include_taxes' | t }}</small>
+    </div>
+  {%- else -%}
+    <div class="product-card__price">
+      {%- if v.compare_at_price > v.price -%}
+        <span>{{ v.price | money }}</span>
+        <span class="compare">{{ v.compare_at_price | money }}</span>
+      {%- else -%}
+        <span>{{ v.price | money }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {%- if settings.b2b_public_mode == 'browse' -%}
+    {%- comment -%}price entirely hidden{%- endcomment -%}
+  {%- elsif settings.b2b_public_mode == 'gated' -%}
+    {%- comment -%}gated mode handled outside (whole page swapped){%- endcomment -%}
+  {%- else -%}
+    <div class="price-locked">{% render 'icon-lock' %} Trade price on approval</div>
+  {%- endif -%}
+{%- endif -%}

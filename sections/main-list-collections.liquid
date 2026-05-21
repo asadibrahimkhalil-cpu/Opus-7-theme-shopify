@@ -1,0 +1,20 @@
+<section class="container section">
+  <div class="section-head">
+    <p class="kicker">Atelier</p>
+    <h1 class="display" style="font-style:italic">All Collections</h1>
+  </div>
+  <div class="brand-grid">
+    {%- for c in collections -%}
+      {%- unless c.handle == 'frontpage' -%}
+        <a href="{{ c.url }}">
+          <span class="name">{{ c.title }}</span>
+          <span class="count">{{ c.products_count }} oils</span>
+        </a>
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "List collections", "settings": [] }
+{% endschema %}

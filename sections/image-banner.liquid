@@ -1,0 +1,25 @@
+<section class="hero" style="min-height:{{ section.settings.height }}vh" {{ section.shopify_attributes }}>
+  {%- if section.settings.image != blank -%}<img src="{{ section.settings.image | image_url: width: 2400 }}" alt="" loading="lazy">{%- endif -%}
+  <div class="hero__inner">
+    {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="display" style="font-style:italic">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.subheading != blank -%}<p class="lead">{{ section.settings.subheading }}</p>{%- endif -%}
+    {%- if section.settings.cta_label != blank -%}<a class="btn btn-gold" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "height", "label": "Height (vh)", "min": 30, "max": 90, "step": 5, "default": 60 },
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Image banner" }]
+}
+{% endschema %}

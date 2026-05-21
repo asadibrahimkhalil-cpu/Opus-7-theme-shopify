@@ -1,0 +1,11 @@
+<section class="container section container-narrow">
+  <div class="section-head">
+    <div class="ornament" aria-hidden="true">{% render 'icon-fleur' %}</div>
+    <h1 class="display" style="font-style:italic">{{ page.title }}</h1>
+  </div>
+  <div class="rte">{{ page.content }}</div>
+</section>
+
+{% schema %}
+{ "name": "Page", "settings": [] }
+{% endschema %}

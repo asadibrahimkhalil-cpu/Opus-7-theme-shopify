@@ -1,0 +1,57 @@
+<section class="section" {{ section.shopify_attributes }}>
+  <div class="container">
+    <div class="section-head">
+      <div class="ornament" aria-hidden="true">{% render 'icon-fleur' %}</div>
+      <p class="kicker">{{ section.settings.kicker }}</p>
+      <h2 class="display">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+    </div>
+    <div class="accord-grid">
+      {%- for block in section.blocks -%}
+        <a class="accord-card" href="{{ block.settings.url }}" style="--accord-color: {{ block.settings.color }}" {{ block.shopify_attributes }}>
+          <div class="name">{{ block.settings.name }}</div>
+          {%- if block.settings.desc != blank -%}<div class="desc">{{ block.settings.desc }}</div>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Accord grid",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The olfactory map" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Browse by Accord" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Find your next signature by family — from smoky leather to amber gourmand." }
+  ],
+  "blocks": [
+    {
+      "type": "accord",
+      "name": "Accord",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "desc", "label": "Description" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "color", "id": "color", "label": "Glow", "default": "#C9A96A" }
+      ]
+    }
+  ],
+  "max_blocks": 14,
+  "presets": [{
+    "name": "Accord grid",
+    "blocks": [
+      { "type": "accord", "settings": { "name": "Amber", "desc": "Warm, resinous, sensual", "color": "#C9803A" } },
+      { "type": "accord", "settings": { "name": "Oud", "desc": "Smoky, woody, intoxicating", "color": "#7A4A2A" } },
+      { "type": "accord", "settings": { "name": "Leather", "desc": "Animalic, refined, masculine", "color": "#8C5A3B" } },
+      { "type": "accord", "settings": { "name": "Gourmand", "desc": "Vanilla, praline, tonka", "color": "#B07A4A" } },
+      { "type": "accord", "settings": { "name": "Floral", "desc": "Rose, jasmine, tuberose", "color": "#D4A5C4" } },
+      { "type": "accord", "settings": { "name": "Citrus", "desc": "Bergamot, neroli, lemon", "color": "#D7C25A" } },
+      { "type": "accord", "settings": { "name": "Woody", "desc": "Cedar, sandalwood, vetiver", "color": "#9C7A4A" } },
+      { "type": "accord", "settings": { "name": "Smoky", "desc": "Incense, birch tar, ash", "color": "#7A6A5A" } },
+      { "type": "accord", "settings": { "name": "Aquatic", "desc": "Marine, ozonic, fresh", "color": "#6A9AA8" } },
+      { "type": "accord", "settings": { "name": "Spicy", "desc": "Cardamom, saffron, pepper", "color": "#B05A3A" } }
+    ]
+  }]
+}
+{% endschema %}

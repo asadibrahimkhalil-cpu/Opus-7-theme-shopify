@@ -1,0 +1,62 @@
+<section class="container container-narrow section">
+  <div class="section-head">
+    <h1 class="display" style="font-style:italic">{{ 'customer.addresses.title' | t }}</h1>
+    <p><a href="{{ routes.account_url }}" class="muted small">← Back to account</a></p>
+  </div>
+
+  <div style="display:grid;gap:1.5rem">
+    {%- for address in customer.addresses -%}
+      <details class="apply-side" {% if address == customer.default_address %}open{% endif %}>
+        <summary class="kicker">{{ address.first_name }} {{ address.last_name }} — {{ address.country }}{% if address == customer.default_address %} · Default{% endif %}</summary>
+        <p class="muted small mt-1">{{ address | format_address }}</p>
+        {% form 'customer_address', address %}
+          <div class="row-2">
+            <div class="field"><label>{{ 'customer.addresses.first_name' | t }}</label><input type="text" name="address[first_name]" value="{{ form.first_name }}"></div>
+            <div class="field"><label>{{ 'customer.addresses.last_name' | t }}</label><input type="text" name="address[last_name]" value="{{ form.last_name }}"></div>
+          </div>
+          <div class="field"><label>{{ 'customer.addresses.company' | t }}</label><input type="text" name="address[company]" value="{{ form.company }}"></div>
+          <div class="field"><label>{{ 'customer.addresses.address1' | t }}</label><input type="text" name="address[address1]" value="{{ form.address1 }}"></div>
+          <div class="field"><label>{{ 'customer.addresses.address2' | t }}</label><input type="text" name="address[address2]" value="{{ form.address2 }}"></div>
+          <div class="row-2">
+            <div class="field"><label>{{ 'customer.addresses.city' | t }}</label><input type="text" name="address[city]" value="{{ form.city }}"></div>
+            <div class="field"><label>{{ 'customer.addresses.zip' | t }}</label><input type="text" name="address[zip]" value="{{ form.zip }}"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>{{ 'customer.addresses.country' | t }}</label>{{ country_option_tags }}<select name="address[country]"></select></div>
+            <div class="field"><label>{{ 'customer.addresses.phone' | t }}</label><input type="tel" name="address[phone]" value="{{ form.phone }}"></div>
+          </div>
+          <label class="checkbox"><input type="checkbox" name="address[default]" {% if form.default %}checked{% endif %}> {{ 'customer.addresses.set_default' | t }}</label>
+          <div class="flex gap-1">
+            <button class="btn btn-gold" type="submit">{{ 'customer.addresses.update' | t }}</button>
+            <button class="btn btn-ghost" type="button" onclick="return confirm('{{ 'customer.addresses.delete_confirm' | t | escape }}') && Shopify.postLink('{{ address.url }}',{parameters:{_method:'delete'}})">{{ 'customer.addresses.delete' | t }}</button>
+          </div>
+        {% endform %}
+      </details>
+    {%- endfor -%}
+  </div>
+
+  <h2 class="display mt-2">{{ 'customer.addresses.add_new' | t }}</h2>
+  {% form 'customer_address', customer.new_address %}
+    <div class="row-2">
+      <div class="field"><label>{{ 'customer.addresses.first_name' | t }}</label><input type="text" name="address[first_name]"></div>
+      <div class="field"><label>{{ 'customer.addresses.last_name' | t }}</label><input type="text" name="address[last_name]"></div>
+    </div>
+    <div class="field"><label>{{ 'customer.addresses.company' | t }}</label><input type="text" name="address[company]"></div>
+    <div class="field"><label>{{ 'customer.addresses.address1' | t }}</label><input type="text" name="address[address1]"></div>
+    <div class="field"><label>{{ 'customer.addresses.address2' | t }}</label><input type="text" name="address[address2]"></div>
+    <div class="row-2">
+      <div class="field"><label>{{ 'customer.addresses.city' | t }}</label><input type="text" name="address[city]"></div>
+      <div class="field"><label>{{ 'customer.addresses.zip' | t }}</label><input type="text" name="address[zip]"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>{{ 'customer.addresses.country' | t }}</label>{{ country_option_tags }}<select name="address[country]"></select></div>
+      <div class="field"><label>{{ 'customer.addresses.phone' | t }}</label><input type="tel" name="address[phone]"></div>
+    </div>
+    <label class="checkbox"><input type="checkbox" name="address[default]"> {{ 'customer.addresses.set_default' | t }}</label>
+    <button class="btn btn-gold" type="submit">{{ 'customer.addresses.add' | t }}</button>
+  {% endform %}
+</section>
+
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}
