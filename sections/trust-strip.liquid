@@ -1,0 +1,49 @@
+<section class="section-tight" {{ section.shopify_attributes }}>
+  <div class="container">
+    <div class="trust">
+      {%- for block in section.blocks -%}
+        <div class="trust__item" {{ block.shopify_attributes }}>
+          {%- case block.settings.icon -%}
+            {%- when 'flask' -%}{% render 'icon-flask' %}
+            {%- when 'shield' -%}{% render 'icon-shield' %}
+            {%- when 'truck' -%}{% render 'icon-truck' %}
+            {%- when 'leaf' -%}{% render 'icon-leaf' %}
+            {%- else -%}{% render 'icon-fleur' %}
+          {%- endcase -%}
+          <p class="h">{{ block.settings.title }}</p>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "flask", "label": "Flask" }, { "value": "shield", "label": "Shield" },
+          { "value": "truck", "label": "Truck" }, { "value": "leaf", "label": "Leaf" }, { "value": "fleur", "label": "Fleur" }
+        ], "default": "flask" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{
+    "name": "Trust strip",
+    "blocks": [
+      { "type": "item", "settings": { "icon": "flask", "title": "Performance graded", "text": "IFRA-aware, candle and skin-safe oils." } },
+      { "type": "item", "settings": { "icon": "shield", "title": "Trade only", "text": "By application — vetted partners worldwide." } },
+      { "type": "item", "settings": { "icon": "truck", "title": "Discreet shipping", "text": "Worldwide express, fully tracked." } },
+      { "type": "item", "settings": { "icon": "leaf", "title": "Small batch", "text": "Hand-blended, matured, batch-tested." } }
+    ]
+  }]
+}
+{% endschema %}

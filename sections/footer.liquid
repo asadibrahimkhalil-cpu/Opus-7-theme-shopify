@@ -1,0 +1,80 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <div class="name">{{ shop.name }}</div>
+        <p>{{ section.settings.tagline }}</p>
+        <div class="ornament" style="justify-content:flex-start;margin-top:1rem">{% render 'icon-fleur' %}</div>
+        <p class="muted small mt-1">{{ section.settings.about }}</p>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          <div {{ block.shopify_attributes }}>
+            <h4>{{ block.settings.title }}</h4>
+            <ul>
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- elsif block.type == 'newsletter' -%}
+          <div {{ block.shopify_attributes }}>
+            <h4>{{ block.settings.title }}</h4>
+            <p class="muted small">{{ block.settings.subtext }}</p>
+            {% form 'customer', class: 'newsletter-form' %}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <input type="email" name="contact[email]" required placeholder="{{ 'general.newsletter_form.newsletter_email' | t }}" autocorrect="off" autocapitalize="off">
+              <button class="btn btn-gold btn-sm" type="submit">Join</button>
+              {%- if form.posted_successfully? -%}<p class="form-success small">{{ 'general.newsletter_form.confirmation' | t }}</p>{%- endif -%}
+            {% endform %}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal }}</span>
+      {% render 'social-icons' %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Niche-inspired fragrance oils for trade." },
+    { "type": "textarea", "id": "about", "label": "About text", "default": "Pellair Oils crafts performance-grade fragrance oils inspired by the world's most coveted niche houses, supplied to candle makers, perfumers and ateliers." },
+    { "type": "text", "id": "legal", "label": "Legal note", "default": "All trademarks belong to their respective owners. Pellair Oils is not affiliated with any of the brands referenced." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Trade" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "The Atelier Letter" },
+        { "type": "text", "id": "subtext", "label": "Subtext", "default": "New releases, drops and trade-only allocations." }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "menu", "settings": { "title": "Trade", "menu": "footer" } },
+      { "type": "menu", "settings": { "title": "Help" } },
+      { "type": "newsletter" }
+    ]
+  },
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

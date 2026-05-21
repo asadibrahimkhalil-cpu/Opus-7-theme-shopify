@@ -1,0 +1,60 @@
+<div id="CartOverlay" class="cart-overlay" data-open="false"></div>
+<aside id="CartDrawer" class="cart-drawer" data-open="false" aria-label="Cart">
+  <div class="cart-drawer__head">
+    <h3 class="display">{{ 'cart.general.title' | t }}</h3>
+    <button type="button" class="icon-btn" data-cart-close aria-label="Close cart">{% render 'icon-close' %}</button>
+  </div>
+
+  {% if settings.b2b_enabled and customer == nil %}
+    <div style="padding:1rem 1.4rem;border-bottom:1px solid var(--color-border)">
+      <p class="small muted">Trade partners only. <a href="{{ routes.account_login_url }}" style="color:var(--color-gold)">Sign in</a> or <a href="/pages/{{ settings.b2b_apply_handle }}" style="color:var(--color-gold)">apply for access</a>.</p>
+    </div>
+  {% elsif settings.b2b_enabled and customer and (customer.tags contains settings.b2b_tag) == false %}
+    <div style="padding:1rem 1.4rem;border-bottom:1px solid var(--color-border)">
+      <p class="small muted">Your application is under review. You'll be notified by email once approved.</p>
+    </div>
+  {% endif %}
+
+  <div class="cart-drawer__items" data-cart-items>
+    {%- if cart.item_count > 0 -%}
+      {%- for item in cart.items -%}
+        <div class="cart-line" data-line="{{ item.key }}">
+          <a href="{{ item.url }}">{% if item.image %}<img src="{{ item.image | image_url: width: 128 }}" alt="">{% endif %}</a>
+          <div>
+            <p class="name"><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+            {%- unless item.product.has_only_default_variant -%}
+              <p class="opts">
+                {%- for opt in item.options_with_values -%}{{ opt.name }}: {{ opt.value }}{%- unless forloop.last %} · {% endunless %}{%- endfor -%}
+              </p>
+            {%- endunless -%}
+            <div class="qty">
+              <button type="button" data-qty-dec aria-label="Decrease">−</button>
+              <input type="number" value="{{ item.quantity }}" min="0" data-qty-input>
+              <button type="button" data-qty-inc aria-label="Increase">+</button>
+            </div>
+          </div>
+          <div class="price">{{ item.final_line_price | money }}<br><button type="button" data-line-remove class="muted small" style="margin-top:.4rem">Remove</button></div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="cart-empty">
+        <p class="serif" style="font-size:1.4rem;color:var(--color-heading)">{{ 'cart.general.empty' | t }}</p>
+        <p>Approved trade partners — start with our latest releases.</p>
+        <a href="/collections/all" class="btn btn-ghost">Browse catalog</a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="cart-drawer__foot" data-cart-foot {% if cart.item_count == 0 %}style="display:none"{% endif %}>
+    <p class="muted small">{{ settings.moq_label }}</p>
+    <div class="row"><span>{{ 'cart.general.subtotal' | t }}</span><strong data-cart-subtotal>{{ cart.total_price | money }}</strong></div>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn-gold btn-block"{% if customer == nil and settings.b2b_enabled %} disabled{% endif %}{% if customer and settings.b2b_enabled and (customer.tags contains settings.b2b_tag) == false %} disabled{% endif %}>{{ 'cart.general.checkout' | t }}</button>
+    </form>
+    <a href="{{ routes.cart_url }}" class="btn btn-ghost btn-block btn-sm">View order</a>
+  </div>
+</aside>
+
+{% schema %}
+{ "name": "Cart drawer", "enabled_on": { "groups": ["footer"] } }
+{% endschema %}

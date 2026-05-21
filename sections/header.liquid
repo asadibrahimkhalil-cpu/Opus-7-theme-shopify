@@ -1,0 +1,95 @@
+<header class="site-header" role="banner">
+  <div class="container site-header__inner">
+
+    <nav class="site-header__nav" role="navigation" aria-label="Primary">
+      {%- for link in section.settings.menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <div class="mega">
+            <a href="{{ link.url }}"{% if link.active or link.child_active %} class="is-active"{% endif %}>{{ link.title }}</a>
+            <div class="mega__panel">
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}">{{ child.title }}</a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- else -%}
+          <a href="{{ link.url }}"{% if link.active %} class="is-active"{% endif %}>{{ link.title }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+      <button type="button" class="icon-btn" data-search-open aria-label="Search">{% render 'icon-search' %}</button>
+    </nav>
+
+    <div class="site-header__brand">
+      <a href="{{ routes.root_url }}">
+        {%- if settings.logo != blank -%}
+          <img src="{{ settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" width="{{ settings.logo_width }}" style="height:auto;width:{{ settings.logo_width }}px">
+        {%- else -%}
+          {{ shop.name }}
+          <span class="gold-rule"></span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="site-header__actions">
+      <button type="button" class="icon-btn" data-mobile-nav-open aria-label="Open menu" style="display:none">{% render 'icon-menu' %}</button>
+      <button type="button" class="icon-btn" data-search-open aria-label="Open search" style="display:none">{% render 'icon-search' %}</button>
+
+      {%- if customer -%}
+        {%- if settings.b2b_enabled and customer.tags contains settings.b2b_tag -%}
+          <span class="b2b-badge" title="Approved trade partner">Trade</span>
+        {%- elsif settings.b2b_enabled -%}
+          <span class="b2b-badge pending" title="Application under review">Pending</span>
+        {%- endif -%}
+        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="Account">{% render 'icon-account' %}</a>
+      {%- else -%}
+        <a href="{{ routes.account_login_url }}" class="icon-btn" aria-label="Trade login">{% render 'icon-account' %}</a>
+      {%- endif -%}
+
+      <button type="button" class="icon-btn" data-cart-open aria-label="Cart">
+        {% render 'icon-bag' %}
+        <span class="count" data-cart-count{% if cart.item_count == 0 %} style="display:none"{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+@media (max-width:900px){
+  .site-header__actions [data-mobile-nav-open],
+  .site-header__actions [data-search-open]{display:inline-flex !important}
+}
+</style>
+
+<aside id="MobileNav" class="mobile-nav" role="dialog" aria-label="Menu">
+  <div class="mobile-nav__panel">
+    <div class="flex justify-between items-center mb-1">
+      <span class="kicker">Menu</span>
+      <button type="button" class="icon-btn" data-mobile-nav-close aria-label="Close">{% render 'icon-close' %}</button>
+    </div>
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- if link.links.size > 0 -%}
+        {%- for child in link.links -%}
+          <a href="{{ child.url }}" style="padding-left:1rem">— {{ child.title }}</a>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- unless customer -%}
+      <a href="{{ routes.account_login_url }}" class="gold">Trade login</a>
+      <a href="/pages/{{ settings.b2b_apply_handle }}" class="gold">Apply for access</a>
+    {%- else -%}
+      <a href="{{ routes.account_url }}" class="gold">My account</a>
+      <a href="{{ routes.account_logout_url }}">Log out</a>
+    {%- endunless -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

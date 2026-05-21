@@ -1,0 +1,34 @@
+{
+  "current": {
+    "color_bg": "#0E0B08",
+    "color_surface": "#171210",
+    "color_surface_2": "#1F1814",
+    "color_border": "#3A2E25",
+    "color_text": "#E9DFC9",
+    "color_muted": "#A89A82",
+    "color_heading": "#F3EAD3",
+    "color_gold": "#C9A96A",
+    "color_gold_dark": "#8C6B33",
+    "color_burgundy": "#5A1E25",
+    "color_label": "#E7DCC2",
+    "color_label_text": "#1A140F",
+    "font_display": "cormorant_garamond_n4",
+    "font_display_scale": 100,
+    "font_body": "inter_n4",
+    "font_body_scale": 100,
+    "page_width": 1400,
+    "section_spacing": 96,
+    "card_radius": 2,
+    "btn_radius": 0,
+    "b2b_enabled": true,
+    "b2b_tag": "wholesale-approved",
+    "b2b_public_mode": "teaser",
+    "b2b_apply_handle": "wholesale-application",
+    "b2b_pending_message": "<p>Thank you for applying. Your wholesale account is under review and will be activated within one business day.</p>",
+    "cart_type": "drawer",
+    "moq_label": "Wholesale minimums apply"
+  },
+  "presets": {
+    "Pellair Default": {}
+  }
+}

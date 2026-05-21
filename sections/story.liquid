@@ -1,0 +1,36 @@
+<section class="section" {{ section.shopify_attributes }}>
+  <div class="container">
+    <div class="story">
+      <div class="story__media">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+      <div>
+        <p class="kicker">{{ section.settings.kicker }}</p>
+        <h2 class="display">{{ section.settings.heading }}</h2>
+        <div class="rte">{{ section.settings.body }}</div>
+        {%- if section.settings.cta_label != blank -%}
+          <a class="btn mt-1" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Our craft" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "An atelier of olfactive precision" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Each Pellair oil is composed in small batches, matured for clarity, and tested against its inspiration so your candles, diffusers and roll-ons perform with the depth of a fine niche fragrance.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Become a partner" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Story" }]
+}
+{% endschema %}

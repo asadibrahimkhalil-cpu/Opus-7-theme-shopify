@@ -1,0 +1,17 @@
+{%- if paginate.pages > 1 -%}
+<nav class="pagination" aria-label="Pagination" style="display:flex;gap:.5rem;justify-content:center;margin:2rem 0">
+  {%- if paginate.previous -%}
+    <a class="btn btn-ghost btn-sm" href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+  {%- endif -%}
+  {%- for part in paginate.parts -%}
+    {%- if part.is_link -%}
+      <a class="btn btn-ghost btn-sm" href="{{ part.url }}">{{ part.title }}</a>
+    {%- else -%}
+      <span class="btn btn-sm" style="background:var(--color-surface)">{{ part.title }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if paginate.next -%}
+    <a class="btn btn-ghost btn-sm" href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
+  {%- endif -%}
+</nav>
+{%- endif -%}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'gift_cards.issued.title' | t }} | {{ shop.name }}</title>
+    {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
+    {{ content_for_header }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);padding:2rem}
+      .gift-card{max-width:520px;margin:4rem auto;background:var(--color-surface);border:1px solid var(--color-gold-dark);padding:2rem;text-align:center}
+      .code{font-family:var(--font-display);font-size:2rem;letter-spacing:.1em;color:var(--color-gold);padding:1rem;border:1px dashed var(--color-gold);margin:1.5rem 0;word-break:break-all}
+      .balance{font-family:var(--font-display);font-size:2.5rem;color:var(--color-heading)}
+    </style>
+  </head>
+  <body class="template-gift-card">
+    <div class="gift-card">
+      <div class="ornament">{% render 'icon-fleur' %}</div>
+      <p class="kicker">{{ shop.name }}</p>
+      <h1 class="display" style="font-style:italic">{{ 'gift_cards.issued.title' | t }}</h1>
+      <p class="balance">{{ gift_card.initial_value | money }}</p>
+      {%- if gift_card.enabled == false or gift_card.expired -%}
+        <p class="muted small">{{ 'gift_cards.issued.expired' | t }}</p>
+      {%- else -%}
+        <p class="muted">{{ 'gift_cards.issued.redeem_html' | t: value: gift_card.initial_value | money }}</p>
+        <div class="code">{{ gift_card.code | format_code }}</div>
+        <p class="muted small">{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}</p>
+        {%- if gift_card.qr_identifier -%}<img src="{{ gift_card.qr_identifier | qr_for_url: gift_card.url }}" alt="{{ 'gift_cards.issued.qr_image_alt' | t }}" style="margin:1rem auto">{%- endif -%}
+      {%- endif -%}
+      <a href="{{ shop.url }}" class="btn btn-gold mt-1">{{ 'gift_cards.issued.shop_link' | t }}</a>
+      <p class="mt-1"><a href="javascript:window.print()" class="muted small">{{ 'gift_cards.issued.print' | t }}</a></p>
+    </div>
+  </body>
+</html>

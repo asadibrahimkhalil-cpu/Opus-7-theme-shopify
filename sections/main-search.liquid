@@ -1,0 +1,29 @@
+<section class="container section">
+  <div class="section-head">
+    <p class="kicker">Atelier search</p>
+    <h1 class="display" style="font-style:italic">{{ 'general.search.title' | t }}</h1>
+  </div>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" style="max-width:640px;margin:0 auto 2rem">
+    <input type="search" name="q" placeholder="{{ 'general.search.placeholder' | t }}" value="{{ search.terms | escape }}" autofocus>
+  </form>
+
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 -%}
+      <p class="muted center mb-2">{{ search.results_count }} results</p>
+      <div class="product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="center muted">{{ 'general.search.no_results_html' | t: terms: search.terms }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

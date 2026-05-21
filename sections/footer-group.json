@@ -1,0 +1,18 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "trade": { "type": "menu", "settings": { "title": "Trade", "menu": "footer" } },
+        "help": { "type": "menu", "settings": { "title": "Help" } },
+        "newsletter": { "type": "newsletter", "settings": {} }
+      },
+      "block_order": ["trade", "help", "newsletter"]
+    },
+    "cart-drawer": { "type": "cart-drawer" },
+    "search-overlay": { "type": "search-overlay" }
+  },
+  "order": ["footer", "cart-drawer", "search-overlay"]
+}

@@ -1,0 +1,49 @@
+{%- comment -%}
+  Inputs: product (required), show_brand (bool, default true)
+{%- endcomment -%}
+{%- liquid
+  assign brand = product.metafields.custom.brand
+  if brand == blank
+    assign brand = product.vendor
+  endif
+  assign accords = product.metafields.custom.accords.value
+  assign inspiration = product.metafields.custom.inspiration
+-%}
+<a class="product-card" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+  <div class="product-card__media">
+    {%- if product.featured_media -%}
+      <img src="{{ product.featured_media | image_url: width: 600 }}"
+           srcset="{{ product.featured_media | image_url: width: 400 }} 400w,{{ product.featured_media | image_url: width: 600 }} 600w,{{ product.featured_media | image_url: width: 900 }} 900w"
+           sizes="(max-width:600px) 92vw, 320px"
+           alt="{{ product.featured_media.alt | default: product.title | escape }}"
+           loading="lazy" width="600" height="800">
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+
+    {%- unless product.available -%}
+      <span class="badge sold-out">Sold out</span>
+    {%- else -%}
+      {%- if product.compare_at_price > product.price -%}<span class="badge">Promo</span>{%- endif -%}
+    {%- endunless -%}
+
+    <div class="product-card__plaque" aria-hidden="true">
+      {%- if brand != blank -%}<div class="brand">{{ brand }}</div>{%- endif -%}
+      <div class="title">{{ product.title }}</div>
+    </div>
+  </div>
+
+  <div class="product-card__body">
+    {%- if brand != blank -%}<div class="product-card__brand">{{ brand }}</div>{%- endif -%}
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    {%- if inspiration != blank -%}<div class="muted small italic">Inspired by {{ inspiration }}</div>{%- endif -%}
+
+    {%- if accords != blank -%}
+      <div class="product-card__accords">
+        {%- for a in accords limit: 3 -%}<span class="chip">{{ a }}</span>{%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {% render 'price-gate', product: product, context: 'card' %}
+  </div>
+</a>

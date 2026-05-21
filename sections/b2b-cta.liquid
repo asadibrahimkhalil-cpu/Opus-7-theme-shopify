@@ -1,0 +1,32 @@
+<section class="b2b-cta" {{ section.shopify_attributes }}>
+  <div class="container b2b-cta__inner">
+    <div class="ornament" aria-hidden="true">{% render 'icon-fleur' %}</div>
+    <p class="kicker">{{ section.settings.kicker }}</p>
+    <h2 class="display" style="font-style:italic">{{ section.settings.heading }}</h2>
+    <p class="muted">{{ section.settings.subheading }}</p>
+    <div class="hero__actions mt-2">
+      {%- if customer and settings.b2b_enabled and customer.tags contains settings.b2b_tag -%}
+        <a class="btn btn-gold" href="/collections/all">Open the catalog</a>
+      {%- elsif customer -%}
+        <a class="btn btn-gold" href="{{ routes.account_url }}">View application status</a>
+      {%- else -%}
+        <a class="btn btn-gold" href="/pages/{{ settings.b2b_apply_handle }}">{{ section.settings.cta_apply }}</a>
+        <a class="btn" href="{{ routes.account_login_url }}">{{ section.settings.cta_login }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "B2B CTA",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Trade access" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "By Invitation Only" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Pellair Oils supplies vetted ateliers, candle houses and perfumers. Apply to access trade pricing, allocations and bespoke compositions." },
+    { "type": "text", "id": "cta_apply", "label": "Apply label", "default": "Apply for an account" },
+    { "type": "text", "id": "cta_login", "label": "Login label", "default": "Trade login" }
+  ],
+  "presets": [{ "name": "B2B CTA" }]
+}
+{% endschema %}
