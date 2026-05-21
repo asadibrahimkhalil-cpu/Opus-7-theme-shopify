@@ -1,0 +1,62 @@
+<section class="section" {{ section.shopify_attributes }}>
+  <div class="container">
+    <div class="section-head">
+      <div class="ornament" aria-hidden="true">{% render 'icon-fleur' %}</div>
+      <p class="kicker">{{ section.settings.kicker }}</p>
+      <h2 class="display">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+    </div>
+    <div class="brand-grid">
+      {%- for block in section.blocks -%}
+        {%- assign coll = collections[block.settings.collection] -%}
+        <a href="{% if block.settings.collection != blank %}{{ coll.url }}{% else %}{{ block.settings.url }}{% endif %}" {{ block.shopify_attributes }}>
+          <span class="name">{{ block.settings.name | default: coll.title }}</span>
+          {%- if coll.products_count > 0 -%}<span class="count">{{ coll.products_count }} oils</span>{%- endif -%}
+          {%- if block.settings.tagline != blank -%}<span class="muted small">{{ block.settings.tagline }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.see_all_url != blank -%}
+      <div class="center mt-2"><a class="btn btn-ghost" href="{{ section.settings.see_all_url }}">{{ section.settings.see_all_label }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand grid",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Houses we honour" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Browse by Brand" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "From Place Vendôme to the streets of Milan — explore the niche houses our oils are inspired by." },
+    { "type": "text", "id": "see_all_label", "label": "See all label", "default": "See all brands" },
+    { "type": "url", "id": "see_all_url", "label": "See all link" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Display name" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "url", "label": "Override link" },
+        { "type": "text", "id": "tagline", "label": "Tagline" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [{
+    "name": "Brand grid",
+    "blocks": [
+      { "type": "brand", "settings": { "name": "Guerlain", "tagline": "Heritage of Place Vendôme" } },
+      { "type": "brand", "settings": { "name": "Nasomatto", "tagline": "Cult Milanese olfaction" } },
+      { "type": "brand", "settings": { "name": "Orto Parisi", "tagline": "Animalic, primal, raw" } },
+      { "type": "brand", "settings": { "name": "Initio", "tagline": "Modern haute parfumerie" } },
+      { "type": "brand", "settings": { "name": "Xerjoff", "tagline": "Italian luxury opulence" } },
+      { "type": "brand", "settings": { "name": "MFK", "tagline": "Maison Francis Kurkdjian" } },
+      { "type": "brand", "settings": { "name": "Tom Ford", "tagline": "Couture private blend" } },
+      { "type": "brand", "settings": { "name": "Creed", "tagline": "Royal heritage perfumery" } }
+    ]
+  }]
+}
+{% endschema %}

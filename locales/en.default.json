@@ -1,0 +1,77 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "next": "Next",
+      "previous": "Previous",
+      "loading": "Loading"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search fragrances, brands, accords",
+      "submit": "Search",
+      "no_results_html": "No results for \"{{ terms }}\"."
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for cannot be found.",
+      "link": "Return to the home page"
+    },
+    "pagination": { "previous": "Previous", "next": "Next", "page": "Page {{ number }}" },
+    "social": { "share": "Share", "share_on_facebook": "Share", "share_on_twitter": "Tweet", "share_on_pinterest": "Pin" },
+    "newsletter_form": { "newsletter_email": "Email address", "submit": "Subscribe", "confirmation": "Thanks for subscribing." },
+    "password_page": { "login_form_heading": "Enter store using password", "login_form_password_label": "Password", "login_form_submit": "Enter", "login_form_error": "Wrong password, please try again", "admin_link_html": "Are you the store owner? <a href=\"/admin\">Log in here</a>" }
+  },
+  "products": {
+    "product": {
+      "vendor": "Brand",
+      "regular_price": "Price",
+      "sale_price": "Sale price",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "size": "Size",
+      "notes": { "top": "Top notes", "heart": "Heart notes", "base": "Base notes" },
+      "accords": "Accords",
+      "inspiration": "Inspired by",
+      "share": "Share",
+      "include_taxes": "Tax included.",
+      "shipping_policy_html": "<a href=\"/policies/shipping-policy\">Shipping</a> calculated at checkout."
+    },
+    "facets": {
+      "filter_by": "Filter",
+      "sort_by": "Sort by",
+      "clear": "Clear",
+      "clear_all": "Clear all",
+      "apply": "Apply",
+      "results_count": "{{ count }} products"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your order",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to checkout",
+      "empty": "Your order is empty",
+      "continue_shopping": "Continue shopping",
+      "remove": "Remove",
+      "note": "Order note"
+    }
+  },
+  "customer": {
+    "login_page": { "title": "Trade Login", "email": "Email", "password": "Password", "sign_in": "Sign in", "forgot_password": "Forgot your password?", "create_account": "Apply for an account" },
+    "register": { "title": "Apply for a Wholesale Account", "first_name": "First name", "last_name": "Last name", "email": "Email", "password": "Password", "submit": "Submit application" },
+    "recover_password": { "title": "Reset password", "email": "Email", "submit": "Send reset link", "success": "We will email you a link to reset your password." },
+    "reset_password": { "title": "Set a new password", "subtext": "Enter a new password for {{ email }}", "password": "Password", "password_confirm": "Confirm password", "submit": "Reset password" },
+    "activate_account": { "title": "Activate your account", "subtext": "Create your password to activate.", "password": "Password", "password_confirm": "Confirm", "submit": "Activate", "cancel": "Decline invitation" },
+    "account": { "title": "Account", "details": "Account details", "view_addresses": "View addresses ({{ count }})", "logout": "Log out", "orders": { "title": "Order history", "order_number": "Order", "date": "Date", "payment_status": "Payment", "fulfillment_status": "Fulfillment", "total": "Total", "none": "You haven't placed any orders yet." } },
+    "orders": { "title": "Order {{ name }}", "details": "Order details", "billing_address": "Billing address", "shipping_address": "Shipping address", "subtotal": "Subtotal", "shipping": "Shipping", "tax": "Tax", "total": "Total" },
+    "addresses": { "title": "Addresses", "add_new": "Add a new address", "edit_address": "Edit address", "first_name": "First name", "last_name": "Last name", "company": "Company", "address1": "Address 1", "address2": "Address 2", "city": "City", "country": "Country", "province": "Province", "zip": "Postal/Zip", "phone": "Phone", "set_default": "Set as default address", "add": "Add address", "update": "Update address", "delete": "Delete", "delete_confirm": "Are you sure you wish to delete this address?", "edit": "Edit", "default": "Default" }
+  },
+  "blogs": { "comments": { "title": "Comments", "leave_comment": "Leave a comment", "name": "Name", "email": "Email", "message": "Message", "post": "Post comment", "moderated": "Comments are moderated.", "success": "Your comment has been posted." } },
+  "gift_cards": { "issued": { "title": "Here's your gift card!", "subtext": "Your gift card", "redeem_html": "Use this code at checkout to redeem your {{ value }} gift card", "shop_link": "Visit the store", "print": "Print this gift card", "remaining_html": "{{ balance }} left", "expired": "Expired", "copy_code": "Copy code", "qr_image_alt": "QR code" } },
+  "contact": { "form": { "name": "Name", "email": "Email", "phone": "Phone", "company": "Company / Business name", "website": "Website / Instagram", "country": "Country", "volume": "Estimated monthly volume", "message": "Tell us about your business", "send": "Submit application", "post_success": "Thanks. We'll review your application and get back to you within one business day." } }
+}

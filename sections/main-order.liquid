@@ -1,0 +1,51 @@
+<section class="container section">
+  <div class="section-head">
+    <p class="kicker">Order</p>
+    <h1 class="display" style="font-style:italic">{{ 'customer.orders.title' | t: name: order.name }}</h1>
+    <p class="muted small">{{ order.created_at | date: "%B %-d, %Y at %H:%M" }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>Item</th><th>Qty</th><th style="text-align:right">Total</th></tr></thead>
+    <tbody>
+      {%- for line in order.line_items -%}
+      <tr>
+        <td>
+          <p class="serif" style="margin:0;color:var(--color-heading)">{{ line.title }}</p>
+          {%- if line.product.metafields.custom.brand != blank -%}<p class="muted small">{{ line.product.metafields.custom.brand }}</p>{%- endif -%}
+          <p class="muted small">{{ line.price | money }} each</p>
+        </td>
+        <td>{{ line.quantity }}</td>
+        <td style="text-align:right">{{ line.final_line_price | money }}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr><th colspan="2" style="text-align:right">{{ 'customer.orders.subtotal' | t }}</th><td style="text-align:right">{{ order.subtotal_price | money }}</td></tr>
+      {%- for s in order.shipping_methods -%}
+        <tr><th colspan="2" style="text-align:right">{{ 'customer.orders.shipping' | t }} — {{ s.title }}</th><td style="text-align:right">{{ s.price | money }}</td></tr>
+      {%- endfor -%}
+      {%- for tl in order.tax_lines -%}
+        <tr><th colspan="2" style="text-align:right">{{ 'customer.orders.tax' | t }} — {{ tl.title }} ({{ tl.rate | times: 100 }}%)</th><td style="text-align:right">{{ tl.price | money }}</td></tr>
+      {%- endfor -%}
+      <tr><th colspan="2" style="text-align:right">{{ 'customer.orders.total' | t }}</th><td style="text-align:right"><strong>{{ order.total_price | money_with_currency }}</strong></td></tr>
+    </tfoot>
+  </table>
+
+  <div class="row-2 mt-2">
+    <div class="apply-side">
+      <h3 class="display">{{ 'customer.orders.billing_address' | t }}</h3>
+      <p class="muted small">{{ order.billing_address | format_address }}</p>
+    </div>
+    <div class="apply-side">
+      <h3 class="display">{{ 'customer.orders.shipping_address' | t }}</h3>
+      <p class="muted small">{{ order.shipping_address | format_address }}</p>
+    </div>
+  </div>
+
+  <p class="mt-2"><a href="{{ routes.account_url }}" class="muted small">← Back to account</a></p>
+</section>
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

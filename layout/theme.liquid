@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_bg }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">
+    {%- endif -%}
+
+    {%- unless settings.font_body == blank -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+    </title>
+
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+    {% render 'meta-tags' %}
+
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js','js');</script>
+
+    {{ content_for_header }}
+
+    {%- liquid
+      assign body_font = settings.font_body
+      assign display_font = settings.font_display
+      assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+      assign display_font_italic = display_font | font_modify: 'style', 'italic'
+    -%}
+
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_font_bold | font_face: font_display: 'swap' }}
+    {{ display_font | font_face: font_display: 'swap' }}
+    {{ display_font_italic | font_face: font_display: 'swap' }}
+
+    <style>
+      :root {
+        --color-bg: {{ settings.color_bg }};
+        --color-surface: {{ settings.color_surface }};
+        --color-surface-2: {{ settings.color_surface_2 }};
+        --color-border: {{ settings.color_border }};
+        --color-text: {{ settings.color_text }};
+        --color-muted: {{ settings.color_muted }};
+        --color-heading: {{ settings.color_heading }};
+        --color-gold: {{ settings.color_gold }};
+        --color-gold-dark: {{ settings.color_gold_dark }};
+        --color-burgundy: {{ settings.color_burgundy }};
+        --color-label: {{ settings.color_label }};
+        --color-label-text: {{ settings.color_label_text }};
+        --font-display: {{ display_font.family }}, {{ display_font.fallback_families }};
+        --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --font-display-weight: {{ display_font.weight }};
+        --font-body-weight: {{ body_font.weight }};
+        --font-display-scale: {{ settings.font_display_scale | divided_by: 100.0 }};
+        --font-body-scale: {{ settings.font_body_scale | divided_by: 100.0 }};
+        --page-width: {{ settings.page_width }}px;
+        --section-spacing: {{ settings.section_spacing }}px;
+        --card-radius: {{ settings.card_radius }}px;
+        --btn-radius: {{ settings.btn_radius }}px;
+      }
+    </style>
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    <script>
+      window.Pellair = {
+        routes: {
+          cart_url: '{{ routes.cart_url }}',
+          cart_add_url: '{{ routes.cart_add_url }}',
+          cart_change_url: '{{ routes.cart_change_url }}',
+          cart_update_url: '{{ routes.cart_update_url }}',
+          predictive_search_url: '{{ routes.predictive_search_url }}'
+        },
+        money_format: {{ shop.money_format | json }},
+        b2b: {
+          enabled: {{ settings.b2b_enabled | json }},
+          tag: {{ settings.b2b_tag | json }},
+          mode: {{ settings.b2b_public_mode | json }},
+          approved: {%- if settings.b2b_enabled and customer and customer.tags contains settings.b2b_tag -%}true{%- else -%}false{%- endif -%},
+          logged_in: {%- if customer -%}true{%- else -%}false{%- endif -%}
+        }
+      };
+    </script>
+  </head>
+
+  <body class="template-{{ template | replace: '.', '-' | handle }}{% if customer and settings.b2b_enabled and customer.tags contains settings.b2b_tag %} is-approved{% endif %}{% if customer %} is-logged-in{% endif %}">
+    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <div id="cart-drawer-root" data-cart-drawer hidden></div>
+    <div id="search-overlay-root" data-search-overlay hidden></div>
+  </body>
+</html>

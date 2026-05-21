@@ -1,0 +1,54 @@
+{%- liquid
+  assign approved = false
+  if customer.tags contains settings.b2b_tag
+    assign approved = true
+  endif
+-%}
+<section class="container">
+  <div class="account-wrap">
+    <aside class="account-side">
+      <p class="kicker">Trade portal</p>
+      <p class="serif" style="font-size:1.25rem;color:var(--color-heading);margin:.4rem 0 0">{{ customer.first_name }} {{ customer.last_name }}</p>
+      <p class="muted small">{{ customer.email }}</p>
+      <div style="margin:1rem 0">
+        {%- if approved -%}<span class="b2b-badge">Approved partner</span>
+        {%- else -%}<span class="b2b-badge pending">Application pending</span>{%- endif -%}
+      </div>
+      <ul>
+        <li><a href="{{ routes.account_url }}" class="is-active">Overview</a></li>
+        <li><a href="{{ routes.account_addresses_url }}">Addresses</a></li>
+        <li><a href="{{ routes.account_logout_url }}">{{ 'customer.account.logout' | t }}</a></li>
+      </ul>
+    </aside>
+
+    <div>
+      {%- unless approved -%}
+        <div class="form-success" style="margin-top:0">{{ settings.b2b_pending_message }}</div>
+      {%- endunless -%}
+
+      <h2 class="display" style="font-style:italic">{{ 'customer.account.orders.title' | t }}</h2>
+      {%- if customer.orders.size > 0 -%}
+        <table class="table">
+          <thead><tr><th>{{ 'customer.account.orders.order_number' | t }}</th><th>{{ 'customer.account.orders.date' | t }}</th><th>{{ 'customer.account.orders.payment_status' | t }}</th><th>{{ 'customer.account.orders.fulfillment_status' | t }}</th><th style="text-align:right">{{ 'customer.account.orders.total' | t }}</th></tr></thead>
+          <tbody>
+            {%- for order in customer.orders -%}
+            <tr>
+              <td><a href="{{ order.customer_url }}" style="color:var(--color-gold)">{{ order.name }}</a></td>
+              <td>{{ order.created_at | date: "%b %-d, %Y" }}</td>
+              <td>{{ order.financial_status_label }}</td>
+              <td>{{ order.fulfillment_status_label }}</td>
+              <td style="text-align:right">{{ order.total_price | money }}</td>
+            </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      {%- else -%}
+        <p class="muted">{{ 'customer.account.orders.none' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

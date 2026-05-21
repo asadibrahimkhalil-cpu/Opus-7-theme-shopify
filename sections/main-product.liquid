@@ -1,0 +1,155 @@
+{%- liquid
+  assign product = product
+  assign current_variant = product.selected_or_first_available_variant
+  assign brand = product.metafields.custom.brand
+  if brand == blank
+    assign brand = product.vendor
+  endif
+  assign inspiration = product.metafields.custom.inspiration
+  assign accords = product.metafields.custom.accords.value
+  assign top_notes = product.metafields.custom.top_notes
+  assign heart_notes = product.metafields.custom.heart_notes
+  assign base_notes = product.metafields.custom.base_notes
+  assign gender = product.metafields.custom.gender
+  assign approved = false
+  if settings.b2b_enabled and customer and customer.tags contains settings.b2b_tag
+    assign approved = true
+  endif
+  unless settings.b2b_enabled
+    assign approved = true
+  endunless
+-%}
+
+<section class="container">
+  <div class="product" data-gallery>
+    <div class="product__gallery">
+      <div class="product__main-img" data-gallery-main>
+        {%- if product.featured_media -%}
+          <img src="{{ product.featured_media | image_url: width: 1200 }}" alt="{{ product.featured_media.alt | default: product.title | escape }}" width="1200" height="1600">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="product__thumbs">
+          {%- for media in product.media limit: 10 -%}
+            <button type="button" data-gallery-thumb data-full="{{ media | image_url: width: 1200 }}" {% if forloop.first %}class="is-active"{% endif %} aria-label="View image {{ forloop.index }}">
+              <img src="{{ media | image_url: width: 200 }}" alt="" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info">
+      {%- if brand != blank -%}<div class="product__brand">{{ brand }}</div>{%- endif -%}
+      <h1 class="product__title">{{ product.title }}</h1>
+      {%- if inspiration != blank -%}<div class="product__inspiration">Inspired by {{ inspiration }}</div>{%- endif -%}
+
+      {% render 'price-gate', product: product, variant: current_variant, context: 'product' %}
+
+      {%- unless approved -%}
+        <div class="product__locked">
+          <p class="h">{% render 'icon-lock' %} Trade pricing on approval</p>
+          <p class="muted">Pellair Oils is a trade-only atelier. Apply for an account to view pricing, sizes from 100 g to 5 kg, and place orders.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="/pages/{{ settings.b2b_apply_handle }}">Apply for access</a>
+            {%- if customer == nil -%}<a class="btn btn-ghost" href="{{ routes.account_login_url }}">Sign in</a>{%- endif -%}
+          </div>
+        </div>
+      {%- endunless -%}
+
+      {%- if approved -%}
+        <form method="post" action="{{ routes.cart_add_url }}" data-product-form data-variants='{{ product.variants | json | escape }}' enctype="multipart/form-data">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- for option in product.options_with_values -%}
+            <div class="field">
+              <label>{{ option.name }}</label>
+              <div class="size-options">
+                {%- for value in option.values -%}
+                  {%- assign id = 'opt-' | append: forloop.index0 | append: '-' | append: forloop.index -%}
+                  <input type="radio" id="{{ id }}" name="options[{{ option.position }}]" value="{{ value | escape }}" data-option-input="{{ option.position }}" {% if option.selected_value == value %}checked{% endif %}>
+                  <label for="{{ id }}">{{ value }}</label>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          <p data-unavailable hidden class="form-error" style="margin-top:.5rem">This combination is unavailable.</p>
+
+          <div class="atc-row">
+            <div class="qty">
+              <button type="button" data-qty-page-dec aria-label="Decrease">−</button>
+              <input type="number" name="quantity" value="1" min="1">
+              <button type="button" data-qty-page-inc aria-label="Increase">+</button>
+            </div>
+            <button type="submit" class="btn btn-gold" data-atc data-label="{{ 'products.product.add_to_cart' | t }}">{{ 'products.product.add_to_cart' | t }}</button>
+          </div>
+        </form>
+      {%- endif -%}
+
+      {%- if top_notes != blank or heart_notes != blank or base_notes != blank -%}
+        <div class="notes-pyramid">
+          <div><span class="kicker label">{{ 'products.product.notes.top' | t }}</span><span class="v">{{ top_notes | default: '—' }}</span></div>
+          <div><span class="kicker label">{{ 'products.product.notes.heart' | t }}</span><span class="v">{{ heart_notes | default: '—' }}</span></div>
+          <div><span class="kicker label">{{ 'products.product.notes.base' | t }}</span><span class="v">{{ base_notes | default: '—' }}</span></div>
+        </div>
+      {%- endif -%}
+
+      {%- if accords != blank -%}
+        <div class="field">
+          <span class="label">{{ 'products.product.accords' | t }}</span>
+          <div class="product-card__accords" style="margin-top:.4rem">
+            {%- for a in accords -%}<a class="chip gold" href="{{ routes.search_url }}?q={{ a | url_encode }}">{{ a }}</a>{%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if product.description != blank -%}
+        <div class="rte mt-1">{{ product.description }}</div>
+      {%- endif -%}
+
+      <dl class="product__meta">
+        {%- if brand != blank -%}<dt>{{ 'products.product.vendor' | t }}</dt><dd>{{ brand }}</dd>{%- endif -%}
+        {%- if gender != blank -%}<dt>Style</dt><dd>{{ gender }}</dd>{%- endif -%}
+        {%- if product.sku != blank -%}<dt>SKU</dt><dd>{{ product.sku }}</dd>{%- endif -%}
+        {%- if product.type != blank -%}<dt>Type</dt><dd>{{ product.type }}</dd>{%- endif -%}
+      </dl>
+
+      <div class="product__share">
+        <span class="kicker">{{ 'products.product.share' | t }}</span>
+        <a href="https://www.facebook.com/sharer.php?u={{ shop.url }}{{ product.url }}" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://twitter.com/intent/tweet?url={{ shop.url }}{{ product.url }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="Twitter">TW</a>
+        <a href="https://wa.me/?text={{ product.title | url_encode }}+{{ shop.url }}{{ product.url }}" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_related and product.collections.first -%}
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">More from this house</p>
+        <h2 class="display">You may also love</h2>
+      </div>
+      <div class="product-grid">
+        {%- assign rel_count = 0 -%}
+        {%- for p in product.collections.first.products -%}
+          {%- if p.id != product.id and rel_count < 4 -%}
+            {% render 'product-card', product: p %}
+            {%- assign rel_count = rel_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_related", "label": "Show related products", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,124 @@
+{%- liquid
+  assign approved = false
+  if customer and customer.tags contains settings.b2b_tag
+    assign approved = true
+  endif
+-%}
+<section class="container">
+  <div class="apply-wrap">
+    <div>
+      <p class="kicker">Wholesale</p>
+      <h1 class="display" style="font-style:italic">{{ section.settings.heading }}</h1>
+      <div class="rte muted">{{ section.settings.intro }}</div>
+
+      {%- if customer -%}
+        {%- if approved -%}
+          <div class="form-success mt-1">
+            <strong>You're approved.</strong> Welcome, {{ customer.first_name }}. <a href="/collections/all" style="color:var(--color-gold)">Open the catalog</a>.
+          </div>
+        {%- else -%}
+          <div class="form-success mt-1">
+            <p><strong>Application received.</strong></p>
+            <div class="rte">{{ settings.b2b_pending_message }}</div>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+
+        {% form 'create_customer', class: 'mt-2' %}
+          {%- if form.errors -%}
+            <p class="form-error">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-success">{{ 'contact.form.post_success' | t }}</p>
+          {%- endif -%}
+
+          <div class="row-2">
+            <div class="field"><label>{{ 'customer.register.first_name' | t }}</label><input type="text" name="customer[first_name]" required></div>
+            <div class="field"><label>{{ 'customer.register.last_name' | t }}</label><input type="text" name="customer[last_name]" required></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>{{ 'customer.register.email' | t }}</label><input type="email" name="customer[email]" required autocomplete="email"></div>
+            <div class="field"><label>{{ 'customer.register.password' | t }}</label><input type="password" name="customer[password]" required autocomplete="new-password" minlength="5"></div>
+          </div>
+
+          {%- comment -%} Business info captured as a customer note (visible in admin → customer → notes) {%- endcomment -%}
+          <div class="row-2">
+            <div class="field"><label>{{ 'contact.form.company' | t }}</label><input type="text" name="customer[note][Company]" required></div>
+            <div class="field"><label>{{ 'contact.form.country' | t }}</label><input type="text" name="customer[note][Country]" required></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>{{ 'contact.form.phone' | t }}</label><input type="tel" name="customer[note][Phone]"></div>
+            <div class="field"><label>{{ 'contact.form.website' | t }}</label><input type="text" name="customer[note][Website or Instagram]" placeholder="https:// or @"></div>
+          </div>
+          <div class="field"><label>VAT / Tax number (optional)</label><input type="text" name="customer[note][VAT]"></div>
+          <div class="field">
+            <label>{{ 'contact.form.volume' | t }}</label>
+            <select name="customer[note][Estimated monthly volume]">
+              <option value="">Select…</option>
+              <option>Under 5 kg / month</option>
+              <option>5 – 25 kg / month</option>
+              <option>25 – 100 kg / month</option>
+              <option>100+ kg / month</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Business type</label>
+            <select name="customer[note][Business type]">
+              <option>Candle maker</option>
+              <option>Diffuser brand</option>
+              <option>Soap / cosmetics</option>
+              <option>Indie perfumer</option>
+              <option>Retailer / boutique</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>{{ 'contact.form.message' | t }}</label><textarea name="customer[note][Notes]" placeholder="Tell us about your brand, monthly volumes, your favourite niche houses…"></textarea></div>
+
+          <label class="checkbox"><input type="checkbox" required> I confirm I'm applying as a registered business and accept the <a href="/policies/terms-of-service" style="color:var(--color-gold)">Trade Terms</a>.</label>
+
+          <button type="submit" class="btn btn-gold mt-1">{{ 'contact.form.send' | t }}</button>
+          <p class="muted small mt-1">After approval (usually within one business day) you'll see trade prices, sizes from 100 g – 5 kg and be able to check out.</p>
+        {% endform %}
+
+        <p class="muted small mt-2">Already have an account? <a href="{{ routes.account_login_url }}" style="color:var(--color-gold)">Trade login</a>.</p>
+      {%- endif -%}
+    </div>
+
+    <aside class="apply-side">
+      <h3 class="display">{{ section.settings.aside_title }}</h3>
+      <ul>
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+        {%- endfor -%}
+      </ul>
+      <div class="divider-gold"></div>
+      <p class="kicker">Questions?</p>
+      <p class="muted small">Email <a href="mailto:{{ shop.email }}" style="color:var(--color-gold)">{{ shop.email }}</a></p>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "B2B Apply",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Apply for a Wholesale Account" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Pellair Oils is a trade-only atelier. Tell us about your business and we'll review your application within one business day. Approved partners gain access to trade pricing, sizes from 100 g to 5 kg and bespoke compositions.</p>" },
+    { "type": "text", "id": "aside_title", "label": "Side title", "default": "What partners receive" }
+  ],
+  "blocks": [
+    { "type": "perk", "name": "Perk", "settings": [{ "type": "text", "id": "text", "label": "Text" }] }
+  ],
+  "max_blocks": 8,
+  "presets": [{
+    "name": "B2B Apply",
+    "blocks": [
+      { "type": "perk", "settings": { "text": "Trade-only pricing across the full atelier" } },
+      { "type": "perk", "settings": { "text": "Sizes from 100 g samples to 5 kg drums" } },
+      { "type": "perk", "settings": { "text": "Early access to drops and limited compositions" } },
+      { "type": "perk", "settings": { "text": "Bespoke / private-label development on request" } },
+      { "type": "perk", "settings": { "text": "Discreet worldwide shipping, fully tracked" } }
+    ]
+  }]
+}
+{% endschema %}

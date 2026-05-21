@@ -1,0 +1,87 @@
+<section class="collection-hero">
+  <div class="container">
+    <p class="kicker">Collection</p>
+    <h1 class="display" style="font-style:italic">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="rte muted" style="max-width:760px;margin:0 auto">{{ collection.description }}</div>{%- endif -%}
+  </div>
+</section>
+
+<section class="container">
+  {% paginate collection.products by 24 %}
+    <div class="collection-toolbar">
+      <span class="muted small">{{ collection.products_count }} oils</span>
+
+      <form method="get" class="facets" id="FacetsForm">
+        {%- for filter in collection.filters -%}
+          <details>
+            <summary>{{ filter.label }}</summary>
+            <div class="facets__menu">
+              {%- case filter.type -%}
+              {%- when 'list', 'boolean' -%}
+                {%- for value in filter.values -%}
+                  <label>
+                    <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %} onchange="this.form.submit()">
+                    {{ value.label }} <span class="muted small">({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              {%- when 'price_range' -%}
+                <div class="row-2">
+                  <input type="number" name="{{ filter.min_value.param_name }}" placeholder="From" value="{{ filter.min_value.value }}" min="0">
+                  <input type="number" name="{{ filter.max_value.param_name }}" placeholder="To" value="{{ filter.max_value.value }}" min="0">
+                </div>
+                <button class="btn btn-ghost btn-sm mt-1" type="submit">Apply</button>
+              {%- endcase -%}
+            </div>
+          </details>
+        {%- endfor -%}
+
+        <select class="sort" name="sort_by" onchange="this.form.submit()">
+          {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </form>
+    </div>
+
+    {%- if collection.current_vendor or collection.current_type or collection.tags.size > 0 -%}{%- endif -%}
+    {%- assign active_filters = 0 -%}
+    {%- for filter in collection.filters -%}
+      {%- for v in filter.active_values -%}{%- assign active_filters = active_filters | plus: 1 -%}{%- endfor -%}
+    {%- endfor -%}
+    {%- if active_filters > 0 -%}
+      <div class="facets__bar">
+        {%- for filter in collection.filters -%}
+          {%- for v in filter.active_values -%}
+            <a href="{{ v.url_to_remove }}">× {{ filter.label }}: {{ v.label }}</a>
+          {%- endfor -%}
+        {%- endfor -%}
+        <a class="clear" href="{{ collection.url }}">Clear all</a>
+      </div>
+    {%- endif -%}
+
+    {%- if settings.b2b_enabled and settings.b2b_public_mode == 'gated' and customer == nil -%}
+      <div class="center" style="padding:4rem 0">
+        <div class="ornament" aria-hidden="true">{% render 'icon-fleur' %}</div>
+        <h2 class="display" style="font-style:italic">By Invitation Only</h2>
+        <p class="muted" style="max-width:520px;margin:0 auto 1.5rem">The catalog is reserved for approved trade partners. Apply or sign in to continue.</p>
+        <a class="btn btn-gold" href="/pages/{{ settings.b2b_apply_handle }}">Apply for access</a>
+        <a class="btn" href="{{ routes.account_login_url }}">Sign in</a>
+      </div>
+    {%- else -%}
+      <div class="product-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- else -%}
+          <p class="muted">No products match these filters.</p>
+        {%- endfor -%}
+      </div>
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

@@ -1,0 +1,32 @@
+<section class="hero" {{ section.shopify_attributes }}>
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="" loading="eager" fetchpriority="high">
+  {%- endif -%}
+  <div class="hero__inner">
+    <div class="ornament" aria-hidden="true">{% render 'icon-fleur' %}</div>
+    {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h1>{{ section.settings.heading }}</h1>{%- endif -%}
+    {%- if section.settings.subheading != blank -%}<p class="lead">{{ section.settings.subheading }}</p>{%- endif -%}
+    <div class="hero__actions">
+      {%- if section.settings.cta1_label != blank -%}<a href="{{ section.settings.cta1_link }}" class="btn btn-gold">{{ section.settings.cta1_label }}</a>{%- endif -%}
+      {%- if section.settings.cta2_label != blank -%}<a href="{{ section.settings.cta2_link }}" class="btn">{{ section.settings.cta2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Pellair Oils — Atelier of Niche Fragrance" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Crafted in oil. Inspired by legend." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Performance-grade fragrance oils inspired by Guerlain, Nasomatto, Orto Parisi, Initio, Xerjoff and more — made for ateliers, candle houses and perfumers." },
+    { "type": "text", "id": "cta1_label", "label": "Primary button", "default": "Apply for trade" },
+    { "type": "url", "id": "cta1_link", "label": "Primary link" },
+    { "type": "text", "id": "cta2_label", "label": "Secondary button", "default": "Explore the atelier" },
+    { "type": "url", "id": "cta2_link", "label": "Secondary link" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

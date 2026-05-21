@@ -1,0 +1,28 @@
+<section class="container section">
+  <div class="section-head">
+    <p class="kicker">Journal</p>
+    <h1 class="display" style="font-style:italic">{{ blog.title }}</h1>
+  </div>
+
+  {% paginate blog.articles by 12 %}
+    <div class="product-grid">
+      {%- for article in blog.articles -%}
+        <a href="{{ article.url }}" class="product-card">
+          <div class="product-card__media">
+            {%- if article.image -%}<img src="{{ article.image | image_url: width: 800 }}" alt="{{ article.image.alt | default: article.title }}">{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__brand">{{ article.published_at | date: "%B %-d, %Y" }}</span>
+            <h3 class="product-card__title">{{ article.title }}</h3>
+            <p class="muted small">{{ article.excerpt_or_content | strip_html | truncate: 130 }}</p>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

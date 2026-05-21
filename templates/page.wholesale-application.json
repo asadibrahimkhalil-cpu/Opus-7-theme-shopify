@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "b2b-apply",
+      "blocks": {
+        "1": { "type": "perk", "settings": { "text": "Trade-only pricing across the full atelier" } },
+        "2": { "type": "perk", "settings": { "text": "Sizes from 100 g samples to 5 kg drums" } },
+        "3": { "type": "perk", "settings": { "text": "Early access to drops and limited compositions" } },
+        "4": { "type": "perk", "settings": { "text": "Bespoke / private-label development on request" } },
+        "5": { "type": "perk", "settings": { "text": "Discreet worldwide shipping, fully tracked" } }
+      },
+      "block_order": ["1", "2", "3", "4", "5"]
+    }
+  },
+  "order": ["main"]
+}
